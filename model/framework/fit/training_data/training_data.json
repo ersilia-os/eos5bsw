@@ -1,0 +1,44 @@
+{
+  "eos_id": "eos5bsw",
+  "slug": "ecoli-retention",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "A 1 means the compound was retained in a TolC-deleted E. coli (relative retention of at least 1%), so it reflects uptake, not escape from efflux or antibacterial activity. The SMILES are the ones Ersilia standardised for training.",
+  "licence_note": "Le Goff and colleagues (Idorsia) published the compounds and classes as Supplementary Table S3 of a CC BY-NC-ND 4.0 article. The stored SMILES are Ersilia's standardised form of the published ones.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "retention_rank",
+      "former_name": "retention_proba",
+      "status": "extracted",
+      "file": "data/retention_rank.csv",
+      "n_rows": 6407,
+      "n_positives": 2879,
+      "label_type": "binarised",
+      "label_rule": "1 (retention positive): relative retention of at least 1% in the TolC-deleted E. coli 2350 (lysate peak area against a 250 nM reference; 15 min, 10 uM); 0 (retention negative): below 1% with a reference peak area above 2000. Unclear and undetected compounds were left out by the authors",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 9,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos5bsw/blob/f2aa8cfb46b33adf5988941b55d22babdabc2dbf/model/framework/fit/data/legoff_ecoli_retention_standard.csv",
+      "source_key": "columns st_smiles and retention",
+      "dataset_url": "https://doi.org/10.1038/s41598-025-10208-6",
+      "data_license": "CC-BY-NC-ND-4.0",
+      "data_license_source": "https://doi.org/10.1038/s41598-025-10208-6",
+      "data_license_basis": "paper-license",
+      "evidence": "Supplementary Table S3 of the paper gives the same 6,407 SMILES and classes once standardised; paper methods and Fig. 1 for the cut; fit/src/data_analysis.py for the standardisation; fit/src/01_fit_oof.py for the fit on all rows; checkpoint metadata.json has 6,407 compounds and 2,879 actives, and the 2,048 Morgan scaling values of the shipped preprocessor match the maxima of this file.",
+      "confidence": "high",
+      "note": "The nine dropped rows are positives that Table S3 lists without a SMILES. Three rows repeat an earlier SMILES with the same label. One row is published as positive with 0% retention in both strains, which goes against the authors' rule; it is kept as 1 (stored as Cn1nc(-c2ccc3c(c2)OCO3)nc2c(=O)n(C)c(=O)nc1-2). The output is a rank against Ersilia's reference library. Descriptors: CheMeleon (eos9o72) and CLAMP (eos3l5f), with Morgan count fingerprints."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
